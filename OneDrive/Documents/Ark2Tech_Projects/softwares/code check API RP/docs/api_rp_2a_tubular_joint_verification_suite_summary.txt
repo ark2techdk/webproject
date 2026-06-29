@@ -1,0 +1,104 @@
+API RP 2A Tubular Joint Code-Check Verification Suite
+Passed 100 / 100 tests
+Case groups: original=30, failure_mode=40, load_path=30
+Code-check statuses: PASS=48, FAIL=20, INVALID=19, WARNING/OUT_OF_SCOPE=10
+1. Baseline T/Y joint: PASS - Classified as T/Y; first fail at factor 3.25 with monotonic=True.
+2. Baseline K joint: PASS - Classification=K, utilization=0.1908.
+3. Baseline Cross/X joint: PASS - Classification=Cross, utilization=0.1908.
+4. K vs Cross differentiation case: PASS - K axial capacity=1010.5335; Cross axial capacity=721.8096; capacity difference=288.7238; K tension util=0.0966; Cross tension util=0.1350; K compression util=0.0966; Cross compression util=0.1703; branches=simple_joint_nominal_load/k/axial_tension/gap-qg | simple_joint_nominal_load/cross/axial_tension | simple_joint_nominal_load/k/axial_compression/gap-qg | simple_joint_nominal_load/cross/axial_compression.
+5. Pure axial loading: PASS - Governing term=axial, utilization=0.2475.
+6. Pure in-plane bending: PASS - Governing term=ipb, utilization=0.0679.
+7. Pure out-of-plane bending: PASS - Governing term=opb, utilization=0.0165.
+8. Combined axial + IPB: PASS - Utilization=0.2636; OPB contribution is zero by input.
+9. Combined axial + OPB: PASS - Utilization=0.2301; IPB contribution is zero by input.
+10. Combined IPB + OPB: PASS - Utilization=0.0349.
+11. Full combined loading monotonicity: PASS - Monotonic=True; first fail factor=3.5.
+12. Tension vs compression axial load: PASS - Tension utilization=0.2088; compression utilization=0.2088; pure compression utilization=0.1835; zero axial + bending utilization=0.0252.
+13. Zero-load case: PASS - Utilization=0.0000; status=PASS.
+14. Near-capacity case: PASS - Factor=3.20695; utilization=0.9900.
+15. Exact-unity case: PASS - Factor=3.22338; utilization=1.0000; status=PASS.
+16. Slightly-over-capacity case: PASS - Factor=3.23947; utilization=1.0100; status=FAIL.
+17. Geometry validity checks: PASS - 4 invalid subcases were blocked by validation.
+18. Small beta case: PASS - beta=0.1667; warnings=1.
+19. Large beta case: PASS - beta=0.9062; warnings=1.
+20. Thin chord case: PASS - Thin axial capacity=129.6351; thick axial capacity=2128.2483.
+21. Thick chord case: PASS - Thick axial capacity=2128.2483; thin axial capacity=129.6351.
+22. Low brace angle case: PASS - theta=15.0; axial capacity=1441.3068.
+23. High brace angle case: PASS - theta=80.0; axial capacity=378.7924.
+24. K-joint gap case: PASS - Q_u with gap=12.9000; Q_u without gap=23.2200.
+25. K-joint overlap case: PASS - Warnings=['Negative gap indicates overlap. Simple-joint formulas are not directly applicable without overlap-specific handling.'].
+26. Unbalanced K-joint loading: PASS - Classification result=T/Y with K portion 0.45 and T/Y portion 0.55.
+27. Chord stress effect case: PASS - Unstressed axial capacity=536.5693; stressed axial capacity=527.5549.
+28. Reversal/symmetry case: PASS - Original utilization=0.2088; reversed utilization=0.2088.
+29. Unit consistency case: PASS - Reference utilization=0.208758; converted utilization=0.208758; converted status=PASS.
+30. Regression case from attached report: PASS - Observed fail factors: T/Y=3.25, K=3.5, Cross=3.5.
+31. Severe axial overload, T/Y joint: PASS - Status=FAIL; utilization=1.8955373184493773; governing=axial.
+32. Severe IPB overload, T/Y joint: PASS - Status=FAIL; utilization=3.4657414341058366; governing=ipb.
+33. Severe OPB overload, T/Y joint: PASS - Status=FAIL; utilization=3.3721147334227637; governing=opb.
+34. Combined overload, T/Y joint: PASS - Status=FAIL; utilization=2.307248075604134; governing=axial.
+35. Severe axial compression overload: PASS - Status=FAIL; utilization=1.8955373184493773; governing=axial.
+36. Compression + bending overload: PASS - Status=FAIL; utilization=2.307248075604134; governing=axial.
+37. K-joint overload: PASS - Status=FAIL; utilization=3.940819286535951; governing=axial.
+38. Cross/X-joint overload: PASS - Status=FAIL; utilization=3.940819286535951; governing=axial.
+39. Invalid zero chord diameter: PASS - Status=INVALID; warnings=['Chord diameter must be positive.'].
+40. Invalid negative chord thickness: PASS - Status=INVALID; warnings=['Chord thickness must be positive.'].
+41. Invalid zero brace diameter: PASS - Status=INVALID; warnings=['Brace diameter must be positive.'].
+42. Invalid negative brace thickness: PASS - Status=INVALID; warnings=['Brace thickness must be positive.'].
+43. Invalid theta = 0 degrees: PASS - Status=INVALID; warnings=['Brace angle must be between 0 and 90 degrees for this implementation.'].
+44. Invalid theta = 90 degrees: PASS - Status=INVALID; warnings=['Brace angle must be between 0 and 90 degrees for this implementation.'].
+45. Invalid theta > 90 degrees: PASS - Status=INVALID; warnings=['Brace angle must be between 0 and 90 degrees for this implementation.'].
+46. Extremely thin chord causing out-of-range warning/fail: PASS - Status=WARNING/OUT_OF_SCOPE; warnings=['Thin chord case: high D/(2T) ratio may reduce reliability of the simplified joint formulas.', 'Brace thickness exceeds chord thickness; this is outside the preferred simple-joint range.', 'Positive gap detected. K-joint gap effects are included through Qg where applicable.', 'Excessive gap detected: gap is large relative to chord thickness and may be outside the intended calibration range.'].
+47. Brace thicker than chord: PASS - Status=WARNING/OUT_OF_SCOPE; warnings=['Thin chord case: high D/(2T) ratio may reduce reliability of the simplified joint formulas.', 'Brace thickness exceeds chord thickness; this is outside the preferred simple-joint range.', 'Positive gap detected. K-joint gap effects are included through Qg where applicable.'].
+48. Beta greater than 1.0: PASS - Status=INVALID; warnings=['Beta greater than 1.0 is outside the normal simple-joint applicability range.', 'Large beta case: brace-to-chord diameter ratio is near unity; API commentary indicates alternative methods may be needed.', 'Positive gap detected. K-joint gap effects are included through Qg where applicable.', 'ipb_capacity must be positive and finite; got -137580.34857183724.'].
+49. Very small beta outside applicability: PASS - Status=WARNING/OUT_OF_SCOPE; warnings=['Small beta case: brace-to-chord diameter ratio is below the typical comfort range of this implementation.', 'Positive gap detected. K-joint gap effects are included through Qg where applicable.'].
+50. Excessive gap outside applicability: PASS - Status=WARNING/OUT_OF_SCOPE; warnings=['Positive gap detected. K-joint gap effects are included through Qg where applicable.', 'Excessive gap detected: gap is large relative to chord thickness and may be outside the intended calibration range.'].
+51. Large negative gap / severe overlap: PASS - Status=WARNING/OUT_OF_SCOPE; warnings=['Negative gap indicates overlap. Simple-joint formulas are not directly applicable without overlap-specific handling.', 'Severe overlap detected: gap magnitude is large enough to make the simple-joint path unreliable.'].
+52. Unsupported overlap-specific design path: PASS - Status=WARNING/OUT_OF_SCOPE; warnings=['Negative gap indicates overlap. Simple-joint formulas are not directly applicable without overlap-specific handling.'].
+53. Mixed units without unit declaration: PASS - Rejected mixed-unit case because no unit-system declaration was provided.
+54. Unsupported unit system: PASS - Rejected unsupported unit system labels meter, kN, kN-m, Pa.
+55. Moment unit conversion trap: PASS - Reference utilization=0.208758; trap utilization=0.183582.
+56. NaN input: PASS - Status=INVALID; warnings=['axial_load must be finite; got nan.'].
+57. Infinite input: PASS - Status=INVALID; warnings=['ipb must be finite; got inf.'].
+58. Extremely large load numerical stability: PASS - Status=FAIL; utilization=6.837856357082333e+16.
+59. Zero material strength: PASS - Status=INVALID; warnings=['yield_strength_chord must be positive and finite; got 0.0.'].
+60. Negative material strength: PASS - Status=INVALID; warnings=['yield_strength_chord must be positive and finite; got -50.0.'].
+61. Missing required input: PASS - JointGeometry.__init__() missing 1 required positional argument: 'chord_thickness'
+62. Unknown joint classification: PASS - Status=INVALID; warnings=['Unsupported joint_type/load_component combination: UNKNOWN/axial_tension'].
+63. Ambiguous joint classification: PASS - Selected K with K=0.34, T/Y=0.33, Cross=0.33.
+64. Sign reversal for axial compression overload: PASS - Positive utilization=1.895537; negative utilization=1.895537.
+65. Boundary tolerance around unity: PASS - Statuses=PASS/PASS/FAIL.
+66. Capacity exactly zero defensive test: PASS - axial_capacity must be positive and finite; got 0.0.
+67. Negative capacity defensive test: PASS - axial_capacity must be positive and finite; got -1.0.
+68. Duplicate warning check: PASS - Warnings=['Negative gap indicates overlap. Simple-joint formulas are not directly applicable without overlap-specific handling.'].
+69. Governing term consistency under pure loads: PASS - Governing terms=axial/ipb/opb.
+70. Report integrity check: PASS - All prior cases are complete and internally consistent.
+71. Axial-first then IPB path, T/Y joint: PASS - Final utilization=0.208758; matches direct final state=0.208758; monotonic segments=True.
+72. Bending-first then axial path, T/Y joint: PASS - Final utilization=0.208758; Case 71 final utilization=0.208758; monotonic segments=True.
+73. OPB-first path, T/Y joint: PASS - Final utilization=0.208758; Case 71 final utilization=0.208758; monotonic segments=True.
+74. Proportional linear ramp, T/Y joint: PASS - Final utilization=0.208758; monotonic path=True.
+75. Non-proportional zig-zag path, T/Y joint: PASS - Final utilization=0.208758; direct final-state utilization=0.208758.
+76. Axial unload/reload path, T/Y joint: PASS - Final utilization=0.208758; direct final-state utilization=0.208758.
+77. Bending unload/reload path, T/Y joint: PASS - Final utilization=0.208758; direct final-state utilization=0.208758.
+78. Tension-to-compression reversal path, T/Y joint: PASS - Observed branches=['simple_joint_nominal_load/ty/axial_compression', 'simple_joint_nominal_load/ty/axial_tension']; final utilization=0.208758.
+79. Compression-to-tension reversal path, T/Y joint: PASS - Observed branches=['simple_joint_nominal_load/ty/axial_compression', 'simple_joint_nominal_load/ty/axial_tension']; final utilization=0.208758; direct positive-axial utilization=0.208758.
+80. IPB sign reversal path, T/Y joint: PASS - Util(+800)=0.208758; Util(-800)=0.208758; Util(IPB=0)=0.186578.
+81. OPB sign reversal path, T/Y joint: PASS - Util(+300)=0.208758; Util(-300)=0.208758; Util(OPB=0)=0.205723.
+82. Combined bending quadrant path, T/Y joint: PASS - Quadrant utilizations=0.208758, 0.208758, 0.208758, 0.208758.
+83. Circular bending path, T/Y joint: PASS - Max utilization occurs at phi=0 with utilization=0.205723.
+84. Constant resultant bending path, T/Y joint: PASS - Utilization summary=min=0.205124, max=0.205723, critical=0.205723, final=0.205424; critical angle=phi=0.
+85. Axial-dominant proportional overload path, T/Y joint: PASS - First fail step=37; governing term at first fail=axial.
+86. IPB-dominant proportional overload path, T/Y joint: PASS - First fail step=27; governing term at first fail=ipb.
+87. OPB-dominant proportional overload path, T/Y joint: PASS - First fail step=28; governing term at first fail=opb.
+88. Balanced bending proportional overload path, T/Y joint: PASS - First fail step=31; governing term at first fail=ipb.
+89. K-joint axial-first path: PASS - Final utilization=0.190757; branches remain K=True.
+90. K-joint compression-to-tension reversal: PASS - Observed branches=['simple_joint_nominal_load/k/axial_compression/gap-qg', 'simple_joint_nominal_load/k/axial_tension/gap-qg'].
+91. K-joint gap sensitivity under load path: PASS - First-fail factors by gap={0.0: None, 4.0: None, 8.0: 3.5, 12.0: 3.5, 24.0: 3.5}; behavior does not change with gap.
+92. Cross-joint axial-first path: PASS - Final utilization=0.190757; cross branch maintained=True.
+93. Cross-joint compression-to-tension reversal: PASS - Observed branches=['simple_joint_nominal_load/cross/axial_compression', 'simple_joint_nominal_load/cross/axial_tension'].
+94. K vs Cross same final load but different path: PASS - K path A/B=0.190757/0.190757; Cross path A/B=0.190757/0.190757.
+95. Load path across classification boundary: PASS - Step 1: K (K=0.70, T/Y=0.30, Cross=0.00); Step 2: K (K=0.60, T/Y=0.40, Cross=0.00); Step 3: K (K=0.50, T/Y=0.50, Cross=0.00); Step 4: T/Y (K=0.45, T/Y=0.55, Cross=0.00)
+96. Load path with chord stress increasing: PASS - Utilizations by increasing chord stress=0.204414, 0.205481, 0.208758, 0.214481, 0.223100.
+97. Load path with chord stress decreasing: PASS - Utilizations by decreasing chord stress=0.223100, 0.214481, 0.208758, 0.205481, 0.204414.
+98. Cyclic repeated load-state consistency: PASS - Repeated utilizations=0.208758, 0.208758, 0.208758, 0.208758, 0.208758, 0.208758, 0.208758, 0.208758, 0.208758, 0.208758.
+99. Random deterministic load path: PASS - Random path utilization summary=min=0.007412, max=0.437077, critical=0.437077, final=0.201049; repeated-state recompute match=True.
+100. Load-path report integrity check: PASS - All load-path cases include the required fields.
